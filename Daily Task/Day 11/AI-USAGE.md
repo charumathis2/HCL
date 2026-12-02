@@ -1,53 +1,60 @@
 
-# AI Usage Report - Day 11
+# AI Usage Documentation
 
-## Purpose
+## Tool Used
+GitHub Copilot Chat integrated into Visual Studio Code.
 
-AI assistance was used to generate initial Java code
-and review the implementation.
+## Entry 1: Student POJO – Prompt Comparison
 
-## Entry 1: Student POJO
+**Objective:** Generate a Student POJO using vague and specific prompts.
 
-Prompt:
-Create a Student class with ID, name and email.
+**AI Tool:** GitHub Copilot Chat
 
-Review:
-Checked encapsulation, constructors, getters, setters,
-null validation, equals() and hashCode().
+**Activities:**
+- Generated Student.java using a vague prompt.
+- Generated Student.java using a detailed prompt.
+- Compared encapsulation, validation, defensive copying,
+  equals(), hashCode() and toString().
 
-Changes:
-Added private fields, validation, defensive copying
-and equality methods.
+**Observation:** Both generated versions included several
+good OOP practices. The specific prompt provided clearer
+control over the requested implementation.
 
-## Entry 2: StudentService
+## Entry 2: StudentService – Code Generation and Review
 
-Prompt:
-Generate a StudentService with add, search, update
-and delete operations.
+**Objective:** Generate a StudentService and repository implementation.
 
-Review:
-Checked null handling, duplicate IDs, collection exposure
-and exception handling.
+**AI Tool:** GitHub Copilot Chat
 
-Changes:
-Added validation, duplicate ID checking and
-Optional-based searching.
+**Activities:**
+- Generated StudentRepository.
+- Generated InMemoryStudentRepository.
+- Generated StudentService.
+- Reviewed null handling, access modifiers, collection
+  safety and mutable object references.
+- Identified design concerns and prepared corrections.
+
+**Observation:** AI-generated code provided a useful starting
+point but required manual review before integration.
 
 ## Entry 3: Course Entity and Repository
 
-Prompt:
-Create a Course POJO and an in-memory repository
-with CRUD operations.
+**Objective:** Generate another entity and repository using AI.
 
-Review:
-Checked encapsulation, validation, collection choice
-and type safety.
+**AI Tool:** GitHub Copilot Chat
 
-Changes:
-Added private fields, validation, equals(),
-hashCode() and safe collection handling.
+**Activities:**
+- Generated Course.java.
+- Generated CourseRepository.java.
+- Reviewed validation, collection selection, encapsulation,
+  Optional usage and defensive copying.
 
-## Conclusion
+**Observation:** AI assistance reduced boilerplate coding
+effort, while manual review remained necessary.
 
-AI was used as a coding assistant.
-Generated code was reviewed and tested before use.
+## Overall Conclusion
+
+GitHub Copilot helped generate Java boilerplate and
+accelerated development. Reviewing AI-generated code
+improved understanding of OOP principles, encapsulation,
+collections, validation and exception handling.

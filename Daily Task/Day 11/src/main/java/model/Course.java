@@ -5,11 +5,14 @@ import java.util.Objects;
 
 public class Course {
 
-    private int id;
+    private final int id;
     private String courseName;
     private int durationInMonths;
 
     public Course(int id, String courseName, int durationInMonths) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Course ID must be positive");
+        }
         this.id = id;
 
         if (courseName == null || courseName.isBlank()) {
@@ -55,11 +58,10 @@ public class Course {
             return true;
         }
 
-        if (!(obj instanceof Course)) {
+        if (!(obj instanceof Course other)) {
             return false;
         }
 
-        Course other = (Course) obj;
         return id == other.id;
     }
 
