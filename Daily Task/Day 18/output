@@ -1,0 +1,197 @@
+# Day 18 – Relational Database Concepts
+## Farmers' Crop Marketplace – ER Diagram and SQL Execution Output
+
+### 1. Project Overview
+
+The Farmers' Crop Marketplace is a database system that connects farmers who list crops with buyers who purchase them. The database uses relational tables, primary keys, foreign keys and one-to-many relationships to maintain data consistency.
+
+### 2. Core Database Entities
+
+**FARMER**
+- FarmerID – Primary Key
+- FarmerName
+- Phone
+- Location
+
+**BUYER**
+- BuyerID – Primary Key
+- BuyerName
+- Phone
+- Address
+
+**CROP**
+- CropID – Primary Key
+- FarmerID – Foreign Key
+- CropName
+- QuantityAvailable
+- UnitPrice
+- HarvestDate
+- Status
+
+**ORDERS**
+- OrderID – Primary Key
+- BuyerID – Foreign Key
+- CropID – Foreign Key
+- QuantityOrdered
+- OrderDate
+- OrderStatus
+
+### 3. Entity Relationship Diagram
+
+```text
++-------------------+
+|      FARMER       |
++-------------------+
+| PK FarmerID       |
+| FarmerName        |
+| Phone             |
+| Location          |
++-------------------+
+          |
+          | 1
+          |
+          | N
++-------------------+
+|       CROP        |
++-------------------+
+| PK CropID         |
+| FK FarmerID       |
+| CropName          |
+| QuantityAvailable |
+| UnitPrice         |
+| HarvestDate       |
+| Status            |
++-------------------+
+          |
+          | 1
+          |
+          | N
++-------------------+
+|      ORDERS       |
++-------------------+
+| PK OrderID        |
+| FK BuyerID        |
+| FK CropID         |
+| QuantityOrdered   |
+| OrderDate         |
+| OrderStatus       |
++-------------------+
+          |
+          | N
+          |
+          | 1
++-------------------+
+|       BUYER       |
++-------------------+
+| PK BuyerID        |
+| BuyerName         |
+| Phone             |
+| Address           |
++-------------------+
+```
+
+### 4. Relationships and Cardinalities
+
+1. FARMER to CROP – One-to-Many (1:N). One farmer can list multiple crops.
+2. CROP to ORDERS – One-to-Many (1:N). One crop listing can be referenced by multiple orders.
+3. BUYER to ORDERS – One-to-Many (1:N). One buyer can place multiple orders.
+
+### 5. SQL Implementation
+
+The database was implemented using MySQL 8.0.44.
+
+The following tables were created:
+- Farmer
+- Buyer
+- Crop
+- Orders
+
+Primary keys uniquely identify records. Foreign keys connect related tables and maintain referential integrity.
+
+### 6. SQL Execution Output
+
+**Farmer Table**
+
+```text
++----------+------------+------------+------------+
+| FarmerID | FarmerName | Phone      | Location   |
++----------+------------+------------+------------+
+|        1 | Ravi Kumar | 9876543210 | Palakkad   |
+|        2 | Suresh     | 9876543211 | Coimbatore |
++----------+------------+------------+------------+
+```
+
+**Buyer Table**
+
+```text
++---------+-----------+------------+---------+
+| BuyerID | BuyerName | Phone      | Address |
++---------+-----------+------------+---------+
+|       1 | Arun      | 9876543212 | Chennai |
+|       2 | Meena     | 9876543213 | Erode   |
++---------+-----------+------------+---------+
+```
+
+**Crop Table**
+
+```text
++--------+----------+----------+-------------------+-----------+-------------+-----------+
+| CropID | FarmerID | CropName | QuantityAvailable | UnitPrice | HarvestDate | Status    |
++--------+----------+----------+-------------------+-----------+-------------+-----------+
+|      1 |        1 | Rice     |            500.00 |     35.00 | 2026-11-20  | AVAILABLE |
+|      2 |        1 | Coconut  |            200.00 |     25.00 | 2026-11-25  | AVAILABLE |
+|      3 |        2 | Tomato   |            150.00 |     30.00 | 2026-11-28  | AVAILABLE |
++--------+----------+----------+-------------------+-----------+-------------+-----------+
+```
+
+**Orders Table**
+
+```text
++---------+---------+--------+-----------------+------------+-------------+
+| OrderID | BuyerID | CropID | QuantityOrdered | OrderDate  | OrderStatus |
++---------+---------+--------+-----------------+------------+-------------+
+|       1 |       1 |      1 |           50.00 | 2026-12-01 | PENDING     |
+|       2 |       2 |      3 |           20.00 | 2026-12-02 | PENDING     |
++---------+---------+--------+-----------------+------------+-------------+
+```
+
+### 7. JOIN Query Execution Output
+
+The following JOIN query combines information from all four tables:
+
+```sql
+SELECT
+    o.OrderID,
+    b.BuyerName,
+    c.CropName,
+    f.FarmerName,
+    o.QuantityOrdered,
+    o.OrderStatus
+FROM Orders o
+JOIN Buyer b ON o.BuyerID = b.BuyerID
+JOIN Crop c ON o.CropID = c.CropID
+JOIN Farmer f ON c.FarmerID = f.FarmerID;
+```
+
+**Output:**
+
+```text
++---------+-----------+----------+------------+-----------------+-------------+
+| OrderID | BuyerName | CropName | FarmerName | QuantityOrdered | OrderStatus |
++---------+-----------+----------+------------+-----------------+-------------+
+|       1 | Arun      | Rice     | Ravi Kumar |           50.00 | PENDING     |
+|       2 | Meena     | Tomato   | Suresh     |           20.00 | PENDING     |
++---------+-----------+----------+------------+-----------------+-------------+
+```
+
+### 8. Verification
+
+- All four database tables were created successfully.
+- Sample farmer, buyer, crop and order records were inserted.
+- Primary key and foreign key relationships were established.
+- JOIN query successfully retrieved related records from all four tables.
+- SQL execution was performed using MySQL 8.0.44.
+
+### 9. Conclusion
+
+The Farmers' Crop Marketplace database demonstrates relational database concepts, including entities, primary keys, foreign keys and one-to-many relationships. The database structure provides organised data storage and supports retrieval of related information through SQL JOIN operations.
