@@ -1,0 +1,9 @@
+classpath:C:\Users\DELL\.m2\repository\org\springframework\spring-context\6.2.3\spring-context-6.2.3.jar	1353103:1797403294473
+classpath:C:\Users\DELL\.m2\repository\org\springframework\spring-aop\6.2.3\spring-aop-6.2.3.jar	419687:1797403295548
+classpath:C:\Users\DELL\.m2\repository\org\springframework\spring-beans\6.2.3\spring-beans-6.2.3.jar	882688:1797403296386
+classpath:C:\Users\DELL\.m2\repository\org\springframework\spring-core\6.2.3\spring-core-6.2.3.jar	1959100:1797403297782
+classpath:C:\Users\DELL\.m2\repository\org\springframework\spring-jcl\6.2.3\spring-jcl-6.2.3.jar	24539:1797403295317
+classpath:C:\Users\DELL\.m2\repository\org\springframework\spring-expression\6.2.3\spring-expression-6.2.3.jar	317832:1797403295897
+classpath:C:\Users\DELL\.m2\repository\io\micrometer\micrometer-observation\1.14.4\micrometer-observation-1.14.4.jar	75028:1797403295904
+classpath:C:\Users\DELL\.m2\repository\io\micrometer\micrometer-commons\1.14.4\micrometer-commons-1.14.4.jar	47916:1797403297177
+classpath:C:\Users\DELL\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar	26141:1797410910346
