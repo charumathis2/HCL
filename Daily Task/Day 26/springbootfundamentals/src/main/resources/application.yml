@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: springbootfundamentals
+
+server:
+  port: 8080
+
+app:
+  name: Spring Boot Fundamentals
+  message: Welcome to our application
+  version: 1.0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

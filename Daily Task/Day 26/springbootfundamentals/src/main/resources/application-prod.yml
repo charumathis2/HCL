@@ -1,0 +1,7 @@
+server:
+  port: 8082
+
+app:
+  name: Spring Boot Fundamentals - PROD
+  message: Running in Production Mode
+  version: 1.0-PROD

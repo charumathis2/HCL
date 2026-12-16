@@ -1,0 +1,7 @@
+server:
+  port: 8081
+
+app:
+  name: Spring Boot Fundamentals - DEV
+  message: Running in Development Mode
+  version: 1.0-DEV
