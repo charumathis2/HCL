@@ -1,12 +1,20 @@
+
 package com.farmersmarket.authservice.controller;
 
+import com.farmersmarket.authservice.dto.UserProfileResponse;
+import com.farmersmarket.authservice.security.JwtService;
 import com.farmersmarket.authservice.dto.RegisterRequest;
 import com.farmersmarket.authservice.dto.RegisterResponse;
+import com.farmersmarket.authservice.dto.LoginRequest;
+import com.farmersmarket.authservice.dto.LoginResponse;
 import com.farmersmarket.authservice.entity.User;
 import com.farmersmarket.authservice.service.UserService;
 
 import jakarta.validation.Valid;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -14,9 +22,11 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final UserService userService;
+    private final JwtService jwtService;
 
-    public AuthController(UserService userService) {
+    public AuthController(UserService userService, JwtService jwtService) {
         this.userService = userService;
+        this.jwtService = jwtService;
     }
 
     @PostMapping("/register")
@@ -25,7 +35,6 @@ public class AuthController {
             @Valid @RequestBody RegisterRequest request) {
 
         User user = new User();
-
         user.setFullName(request.getFullName());
         user.setEmail(request.getEmail());
         user.setPassword(request.getPassword());
@@ -40,5 +49,58 @@ public class AuthController {
                 savedUser.getRole(),
                 "Registration successful"
         );
+    }
+
+    @PostMapping("/login")
+    public LoginResponse login(
+            @Valid @RequestBody LoginRequest request) {
+
+        User user = userService.loginUser(
+                request.getEmail(),
+                request.getPassword()
+        );
+
+        String token = jwtService.generateToken(user.getEmail());
+
+        return new LoginResponse(
+                user.getId(),
+                user.getFullName(),
+                user.getEmail(),
+                user.getRole(),
+                "Login successful",
+                token
+        );
+    }
+
+    @GetMapping("/me")
+    public UserProfileResponse getCurrentUser(Authentication authentication) {
+
+        User user = userService.findByEmail(authentication.getName());
+
+        return new UserProfileResponse(
+                user.getId(),
+                user.getFullName(),
+                user.getEmail(),
+                user.getRole(),
+                user.getPhone()
+        );
+    }
+
+    @GetMapping("/profile")
+    public String getProfile(Authentication authentication) {
+        return "Welcome " + authentication.getName()
+                + "! You are authenticated using JWT.";
+    }
+
+    @GetMapping("/farmer/dashboard")
+    @PreAuthorize("hasRole('FARMER')")
+    public String farmerDashboard() {
+        return "Welcome Farmer! You can access the farmer dashboard.";
+    }
+
+    @GetMapping("/buyer/dashboard")
+    @PreAuthorize("hasRole('BUYER')")
+    public String buyerDashboard() {
+        return "Welcome Buyer! You can access the buyer dashboard.";
     }
 }
