@@ -1,0 +1,17 @@
+.gitignore
+pom.xml
+services/auth-service/.gitattributes
+services/auth-service/.gitignore
+services/auth-service/.mvn/wrapper/maven-wrapper.properties
+services/auth-service/mvnw
+services/auth-service/mvnw.cmd
+services/auth-service/pom.xml
+services/auth-service/src/main/java/com/farmersmarket/authservice/AuthServiceApplication.java
+services/auth-service/src/main/java/com/farmersmarket/authservice/config/SecurityConfig.java
+services/auth-service/src/main/java/com/farmersmarket/authservice/controller/AuthController.java
+services/auth-service/src/main/java/com/farmersmarket/authservice/dto/RegisterRequest.java
+services/auth-service/src/main/java/com/farmersmarket/authservice/dto/RegisterResponse.java
+services/auth-service/src/main/java/com/farmersmarket/authservice/entity/User.java
+services/auth-service/src/main/java/com/farmersmarket/authservice/repository/UserRepository.java
+services/auth-service/src/main/java/com/farmersmarket/authservice/service/UserService.java
+services/auth-service/src/test/java/com/farmersmarket/authservice/AuthServiceApplicationTests.java
