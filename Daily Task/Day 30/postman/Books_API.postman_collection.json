@@ -1,8 +1,8 @@
 
 {
   "info": {
-    "name": "Books API",
-    "description": "Day 28 - RESTful API Development",
+    "name": "Day 30 - Books API Validation",
+    "description": "Day 30 - REST API validation, custom ISBN validation, PATCH and global exception handling.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -21,14 +21,7 @@
       }
     },
     {
-      "name": "Search Books",
-      "request": {
-        "method": "GET",
-        "url": "http://localhost:8080/api/v1/books/search?keyword=Java"
-      }
-    },
-    {
-      "name": "Create Book",
+      "name": "Create Valid Book",
       "request": {
         "method": "POST",
         "header": [
@@ -39,13 +32,62 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"title\": \"Effective Java\",\n  \"author\": \"Joshua Bloch\",\n  \"category\": \"Programming\",\n  \"totalCopies\": 6\n}"
+          "raw": "{\n  \"title\": \"Java Advanced\",\n  \"author\": \"James Gosling\",\n  \"category\": \"Programming\",\n  \"totalCopies\": 5,\n  \"isbn\": \"9780134685991\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
         "url": "http://localhost:8080/api/v1/books"
       }
     },
     {
-      "name": "Update Book",
+      "name": "Create Book - Invalid Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"author\": \"A\",\n  \"category\": \"\",\n  \"totalCopies\": -2,\n  \"isbn\": \"1234567890123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "http://localhost:8080/api/v1/books"
+      }
+    },
+    {
+      "name": "Create Book - Invalid ISBN",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Java Basics\",\n  \"author\": \"James Gosling\",\n  \"category\": \"Programming\",\n  \"totalCopies\": 5,\n  \"isbn\": \"1234567890123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "http://localhost:8080/api/v1/books"
+      }
+    },
+    {
+      "name": "Update Book - Invalid Data",
       "request": {
         "method": "PUT",
         "header": [
@@ -56,9 +98,43 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"title\": \"Java Programming - Updated\",\n  \"author\": \"James Gosling\",\n  \"category\": \"Programming\",\n  \"totalCopies\": 10\n}"
+          "raw": "{\n  \"title\": \"\",\n  \"author\": \"James Gosling\",\n  \"category\": \"Programming\",\n  \"totalCopies\": -5,\n  \"isbn\": \"1234567890123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
         "url": "http://localhost:8080/api/v1/books/1"
+      }
+    },
+    {
+      "name": "PATCH - Update Book Copies",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"totalCopies\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "http://localhost:8080/api/v1/books/1"
+      }
+    },
+    {
+      "name": "Search Books",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/books/search?keyword=Java"
       }
     },
     {
@@ -66,6 +142,13 @@
       "request": {
         "method": "DELETE",
         "url": "http://localhost:8080/api/v1/books/1"
+      }
+    },
+    {
+      "name": "Get Books By Author",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/authors/1/books"
       }
     }
   ]
