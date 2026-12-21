@@ -1,51 +1,91 @@
 
 {
   "info": {
-    "name": "Books API",
-    "description": "Day 28 - RESTful API Development",
+    "name": "Day 29 - RESTful Books API Part 2",
+    "description": "Content negotiation, JSON and XML responses, PATCH partial updates, nested resources and API versioning.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "Get All Books",
+      "name": "Get All Books - JSON",
       "request": {
         "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
         "url": "http://localhost:8080/api/v1/books"
       }
     },
     {
-      "name": "Get Book By ID",
+      "name": "Get All Books - XML",
       "request": {
         "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": "http://localhost:8080/api/v1/books"
+      }
+    },
+    {
+      "name": "Get Book By ID - JSON",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
         "url": "http://localhost:8080/api/v1/books/1"
       }
     },
     {
-      "name": "Search Books",
+      "name": "Get Book By ID - XML",
       "request": {
         "method": "GET",
-        "url": "http://localhost:8080/api/v1/books/search?keyword=Java"
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": "http://localhost:8080/api/v1/books/1"
       }
     },
     {
-      "name": "Create Book",
+      "name": "Create Book - JSON",
       "request": {
         "method": "POST",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"title\": \"Effective Java\",\n  \"author\": \"Joshua Bloch\",\n  \"category\": \"Programming\",\n  \"totalCopies\": 6\n}"
+          "raw": "{\n  \"title\": \"Java Advanced\",\n  \"author\": \"James Gosling\",\n  \"category\": \"Programming\",\n  \"totalCopies\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
         "url": "http://localhost:8080/api/v1/books"
       }
     },
     {
-      "name": "Update Book",
+      "name": "Update Book - PUT",
       "request": {
         "method": "PUT",
         "header": [
@@ -56,9 +96,50 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"title\": \"Java Programming - Updated\",\n  \"author\": \"James Gosling\",\n  \"category\": \"Programming\",\n  \"totalCopies\": 10\n}"
+          "raw": "{\n  \"title\": \"Java Programming Updated\",\n  \"author\": \"James Gosling\",\n  \"category\": \"Programming\",\n  \"totalCopies\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
         "url": "http://localhost:8080/api/v1/books/1"
+      }
+    },
+    {
+      "name": "PATCH - Update Total Copies",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"totalCopies\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "http://localhost:8080/api/v1/books/1"
+      }
+    },
+    {
+      "name": "Nested Resource - Books By Author",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/authors/1/books"
+      }
+    },
+    {
+      "name": "Search Books",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/books/search?keyword=Java"
       }
     },
     {
