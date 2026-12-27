@@ -164,4 +164,92 @@ class AuthControllerTest {
                     """))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void loginGeneratesAccessAndRefreshTokens() throws Exception {
+
+        User user = new User();
+        user.setFullName("Test Farmer");
+        user.setEmail("farmer@gmail.com");
+        user.setRole("FARMER");
+
+        when(userService.loginUser("farmer@gmail.com", "password123"))
+                .thenReturn(user);
+        when(jwtService.generateToken("farmer@gmail.com"))
+                .thenReturn("access-token");
+        when(jwtService.generateRefreshToken("farmer@gmail.com"))
+                .thenReturn("refresh-token");
+
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                    {
+                        "email": "farmer@gmail.com",
+                        "password": "password123"
+                    }
+                    """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.token").value("access-token"))
+                .andExpect(jsonPath("$.refreshToken").value("refresh-token"));
+    }
+
+    @Test
+    void refreshTokenSuccessfully() throws Exception {
+
+        when(jwtService.extractEmail("valid-refresh-token"))
+                .thenReturn("farmer@gmail.com");
+        when(jwtService.isRefreshTokenValid(
+                "valid-refresh-token", "farmer@gmail.com"))
+                .thenReturn(true);
+        when(jwtService.generateToken("farmer@gmail.com"))
+                .thenReturn("new-access-token");
+
+        mockMvc.perform(post("/api/auth/refresh")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                    {
+                        "refreshToken": "valid-refresh-token"
+                    }
+                    """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accessToken").value("new-access-token"));
+    }
+
+    @Test
+    void refreshTokenWithInvalidTokenReturnsUnauthorized() throws Exception {
+
+        when(jwtService.extractEmail("invalid-refresh-token"))
+                .thenReturn("farmer@gmail.com");
+        when(jwtService.isRefreshTokenValid(
+                "invalid-refresh-token", "farmer@gmail.com"))
+                .thenReturn(false);
+
+        mockMvc.perform(post("/api/auth/refresh")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                    {
+                        "refreshToken": "invalid-refresh-token"
+                    }
+                    """))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void loginWithInvalidCredentialsReturnsUnauthorized() throws Exception {
+
+        when(userService.loginUser("farmer@gmail.com", "wrongpassword"))
+                .thenThrow(new RuntimeException("Invalid email or password"));
+
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                    {
+                        "email": "farmer@gmail.com",
+                        "password": "wrongpassword"
+                    }
+                    """))
+                .andExpect(status().isUnauthorized());
+    }
+
+
 }
