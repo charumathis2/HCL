@@ -2,6 +2,8 @@
 package com.farmersmarket.authservice.controller;
 
 import com.farmersmarket.authservice.dto.UserProfileResponse;
+import com.farmersmarket.authservice.dto.RefreshTokenRequest;
+import com.farmersmarket.authservice.dto.RefreshTokenResponse;
 import com.farmersmarket.authservice.security.JwtService;
 import com.farmersmarket.authservice.dto.RegisterRequest;
 import com.farmersmarket.authservice.dto.RegisterResponse;
@@ -60,7 +62,11 @@ public class AuthController {
                 request.getPassword()
         );
 
-        String token = jwtService.generateToken(user.getEmail());
+        String accessToken =
+                jwtService.generateToken(user.getEmail());
+
+        String refreshToken =
+                jwtService.generateRefreshToken(user.getEmail());
 
         return new LoginResponse(
                 user.getId(),
@@ -68,12 +74,39 @@ public class AuthController {
                 user.getEmail(),
                 user.getRole(),
                 "Login successful",
-                token
+                accessToken,
+                refreshToken
+        );
+    }
+
+    @PostMapping("/refresh")
+    public RefreshTokenResponse refreshToken(
+            @Valid @RequestBody RefreshTokenRequest request) {
+
+        String refreshToken = request.getRefreshToken();
+
+        String email = jwtService.extractEmail(refreshToken);
+
+        if (!jwtService.isRefreshTokenValid(refreshToken, email)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid or expired refresh token"
+            );
+        }
+
+        userService.findByEmail(email);
+
+        String newAccessToken = jwtService.generateToken(email);
+
+        return new RefreshTokenResponse(
+                newAccessToken,
+                "Access token refreshed successfully"
         );
     }
 
     @GetMapping("/me")
-    public UserProfileResponse getCurrentUser(Authentication authentication) {
+    public UserProfileResponse getCurrentUser(
+            Authentication authentication) {
 
         User user = userService.findByEmail(authentication.getName());
 
