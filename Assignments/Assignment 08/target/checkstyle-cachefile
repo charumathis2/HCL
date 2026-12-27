@@ -1,0 +1,4 @@
+#Sun Dec 27 18:52:30 IST 2026
+configuration*?=C4A0303DD72DE2F4DC4222F945F3692C9C3AD952
+module-resource*?\:checkstyle-suppressions.xml=3CB6BB4B208954750D8457EAB703F3CF22D24310
+module-resource*?\:checkstyle-xpath-suppressions.xml=C4DFABC13C4F5725893BA33AF5CD78F11018358C
