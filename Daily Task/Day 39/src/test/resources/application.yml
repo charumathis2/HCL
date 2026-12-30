@@ -1,0 +1,9 @@
+app:
+  cors:
+    allowed-origins: https://app.example.com
+  jwt:
+    # Test-only dummy 256-bit+ key (NOT used in production)
+    secret: ZHVtbXktdGVzdC1vbmx5LWp3dC1zZWNyZXQta2V5LTMwMC1iaXRzLWRvLW5vdC11c2U=
+    issuer: day-39-test
+    access-token-expiration: PT5M
+    refresh-token-expiration: P1D
