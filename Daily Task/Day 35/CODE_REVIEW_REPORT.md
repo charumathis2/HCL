@@ -4,7 +4,7 @@
 - **Repository / Folder Reviewed:** [`Daily Task/Day 34`](../Day%2034/) (`com.hcl:books-api:1.0.0`)
 - **Stack:** Java 21, Spring Boot 3.5.6, Spring Data JPA, MySQL, Flyway, Springdoc OpenAPI 2.8.9
 - **Reference Standards:** Module 5 & Module 6 Spring Boot criteria (inferred Concept Mandate rows 5–6)
-- **Review Mode:** Documentation-only (Day 34 source files were **not** modified)
+- **Review Mode:** Review documented **and all 16 comments resolved** in [`Daily Task/Day 35`](./) (baseline `Day 34` kept intact)
 
 ---
 
@@ -157,21 +157,21 @@
 
 | ID | Severity | Layer | File | Status |
 |---|---|---|---|---|
-| CR-01 | Critical | Config / Security | `application.properties:8` | Open — documented |
-| CR-02 | High | DTO / Validation | `BookRequest.java:27-29` | Open — documented |
-| CR-03 | High | Service | `BookService.java:120-135` | Open — documented |
-| CR-04 | High | Repository / JPA | `BookRepository.java:30,32` | Open — documented |
-| CR-05 | High | Exception Handling | `GlobalExceptionHandler.java` | Open — documented |
-| CR-06 | High | Testing / Build | `pom.xml` | Open — documented |
-| CR-07 | Medium | Controller / Build | `BookController.java`, `pom.xml` | Open — documented |
-| CR-08 | Medium | Service / Architecture | `PublisherService.java`, `BookService.java` | Open — documented |
-| CR-09 | Medium | Controller | `BookController.java:278-292` | Open — documented |
-| CR-10 | Medium | Controller / REST | `BookController.java:116-128,294-300` | Open — documented |
-| CR-11 | Medium | Repository / OpenAPI | `BookRepository.java:22-28` | Open — documented |
-| CR-12 | Medium | Service | `BookService.java:58-91` | Open — documented |
-| CR-13 | Medium | DTO / Entity | `BookRequest`, `PublisherRequest`, `Book`, `Author` | Open — documented |
-| CR-14 | Low | OpenAPI | `PublisherController`, `OpenApiConfig` | Open — documented |
-| CR-15 | Low | Database / Flyway | `V3__create_publishers_table.sql`, `Publisher.java` | Open — documented |
-| CR-16 | Low | Hygiene / REST | `IsbnValidator`, `BookService`, `BookController`, `application.properties` | Open — documented |
+| CR-01 | Critical | Config / Security | `application.properties:8` | **Resolved** (env vars + `show-sql=false`, `open-in-view=false`) |
+| CR-02 | High | DTO / Validation | `BookRequest.java:24-30` | **Resolved** (`@NotNull` + `@Size(max=100)`) |
+| CR-03 | High | Service | `BookService.java:144-161` | **Resolved** (`BusinessConflictException`, demo failure removed) |
+| CR-04 | High | Repository / JPA | `BookRepository.java:16-40` | **Resolved** (`@EntityGraph(attributePaths = "author")`) |
+| CR-05 | High | Exception Handling | `GlobalExceptionHandler.java` | **Resolved** (409 handlers, titles, SLF4J logging) |
+| CR-06 | High | Testing / Build | `pom.xml`, `src/test/` | **Resolved** (22 tests passing via `mvn test`) |
+| CR-07 | Medium | Controller / Build | `BookController.java`, `pom.xml` | **Resolved** (`jackson-dataformat-xml` added & tested) |
+| CR-08 | Medium | Service / Architecture | `PublisherService.java`, `BookService.java` | **Resolved** (`DuplicateResourceException`, `ResourceNotFoundException`) |
+| CR-09 | Medium | Controller | `BookController.java:222-236` | **Resolved** (`ResponseEntity<Page<BookResponse>>` + allowlist) |
+| CR-10 | Medium | Controller / REST | `BookController.java:111-116,246-250` | **Resolved** (`Location` header + `BorrowBookResponse`) |
+| CR-11 | Medium | Repository / OpenAPI | `BookRepository.java:27-34` | **Resolved** (`LOWER(b.author.name)` added to JPQL) |
+| CR-12 | Medium | Service | `BookService.java` | **Resolved** (ISBN checks/update, copy invariant, `readOnly = true`) |
+| CR-13 | Medium | DTO / Entity | `BookRequest`, `PublisherRequest`, `Book`, `Author` | **Resolved** (`@Size`, `@Column`, restricted cascade) |
+| CR-14 | Low | OpenAPI | `PublisherController`, `Publisher*`, `OpenApiConfig` | **Resolved** (full OpenAPI annotations added) |
+| CR-15 | Low | Database / Flyway | `V4__drop_redundant_publishers_email_index.sql`, `Publisher.java` | **Resolved** (redundant `@Index` removed + `V4` added) |
+| CR-16 | Low | Hygiene / REST | `IsbnValidator`, `BookService`, `BookController` | **Resolved** (null convention, dead code removed, `404` vs `200 []`) |
 
-> Because this Day 35 task only executes the Daily Hands-on review column (without modifying Day 34 or building the Project Task), comments remain **Open — documented** as actionable recommendations for the next PR/iteration.
+> Verified with `mvn test`: **22 tests run, 0 failures, 0 errors, 0 skipped** (`BUILD SUCCESS`).
