@@ -1,0 +1,9 @@
+{
+  "name": "assignment-10-solid-design-patterns",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Assignment 10 — SOLID Principles and Design Patterns (SRP, Strategy, Constructor Injection)",
+  "scripts": {
+    "demo": "node demo.js"
+  }
+}
