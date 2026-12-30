@@ -1,0 +1,54 @@
+﻿Day 37 - Books API Security (AuthN & AuthZ) Verification Output
+===============================================================
+Stack   : Java 21, Spring Boot 3.5.6, Spring Security, BCrypt, MySQL 8.0, Flyway V1-V5
+Auth    : HTTP Basic backed by DB users/roles via CustomUserDetailsService
+Rules   : URL-based (SecurityFilterChain) + @PreAuthorize + custom 401/403 ProblemDetail JSON
+
+1. Maven Build & Automated Tests
+--------------------------------
+Command: mvn -f "Daily Task/Day 37/pom.xml" package
+  - BookControllerTest           : 7 run, 0 failures, 0 errors, 0 skipped
+  - PublisherControllerTest      : 5 run, 0 failures, 0 errors, 0 skipped
+  - CustomUserDetailsServiceTest : 4 run, 0 failures, 0 errors, 0 skipped
+  - BookServiceTest              : 7 run, 0 failures, 0 errors, 0 skipped
+  - PublisherServiceTest         : 3 run, 0 failures, 0 errors, 0 skipped
+  - IsbnValidatorTest            : 4 run, 0 failures, 0 errors, 0 skipped
+  Total: 30 run, 0 failures, 0 errors, 0 skipped (BUILD SUCCESS)
+
+2. Flyway V5 & Startup Highlights
+---------------------------------
+2026-12-30T09:57:45.290+05:30  INFO 6692 --- [books-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:3306/books_db (MySQL 8.0)
+2026-12-30T09:57:45.574+05:30  INFO 6692 --- [books-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `books_db`: 4
+2026-12-30T09:57:45.631+05:30  INFO 6692 --- [books-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `books_db` to version "5 - create users and roles tables"
+2026-12-30T09:57:45.969+05:30  INFO 6692 --- [books-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `books_db`, now at version v5 (execution time 00:00.272s)
+2026-12-30T09:57:46.278+05:30  INFO 6692 --- [books-api] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.29.Final
+	Database version: 8.0.44
+2026-12-30T09:57:53.107+05:30  INFO 6692 --- [books-api] [           main] com.hcl.booksapi.BooksApiApplication     : Started BooksApiApplication in 15.706 seconds (process running for 16.924)
+2026-12-30T09:57:53.563+05:30  INFO 6692 --- [books-api] [           main] c.hcl.booksapi.security.DataInitializer  : Seeded DB user '<temp-user>' with BCrypt-encoded password and 1 role(s).
+2026-12-30T09:57:53.728+05:30  INFO 6692 --- [books-api] [           main] c.hcl.booksapi.security.DataInitializer  : Seeded DB user '<temp-admin>' with BCrypt-encoded password and 2 role(s).
+
+3. Live Role-Based Access Control Matrix (MySQL 8.0 + BCrypt)
+-------------------------------------------------------------
+
+Check                   Role  Method Path                      Expected Actual Status Note                    
+-----                   ----  ------ ----                      -------- ------ ------ ----                    
+OpenAPI Docs Public     ANON  GET    /v3/api-docs                   200    200 PASS   permitAll               
+Swagger UI Public       ANON  GET    /swagger-ui/index.html         200    200 PASS   permitAll               
+Books No Auth           ANON  GET    /api/v1/books                  401    401 PASS   401/403 ProblemDetail   
+Books Wrong Password    BAD   GET    /api/v1/books                  401    401 PASS   BCrypt mismatch rejected
+User Read Books         USER  GET    /api/v1/books                  200    200 PASS   Allowed                 
+User Read Publishers    USER  GET    /api/v1/publishers             200    200 PASS   Allowed                 
+User Create Book Denied USER  POST   /api/v1/books                  403    403 PASS   401/403 ProblemDetail   
+Admin Create Book       ADMIN POST   /api/v1/books                  201    201 PASS   Location returned       
+User Borrow Book        USER  POST   /api/v1/books/{id}/borrow      200    200 PASS   Allowed for USER        
+User Delete Book Denied USER  DELETE /api/v1/books/{id}             403    403 PASS   403 Forbidden           
+Admin Delete Book       ADMIN DELETE /api/v1/books/{id}             204    204 PASS   Cleaned up              
+User Create Pub Denied  USER  POST   /api/v1/publishers             403    403 PASS   403 Forbidden           
+Admin Create Pub        ADMIN POST   /api/v1/publishers             201    201 PASS   Location returned       
+Admin Delete Pub        ADMIN DELETE /api/v1/publishers/{id}        204    204 PASS   Cleaned up              
+
+
+
+TOTAL: 14 | PASSED: 14 | FAILED: 0
+Temporary test users used random in-memory passwords (never logged or committed).
+Demo book and publisher records deleted cleanly (HTTP 204).

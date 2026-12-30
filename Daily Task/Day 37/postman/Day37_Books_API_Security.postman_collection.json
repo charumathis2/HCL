@@ -1,0 +1,187 @@
+{
+  "info": {
+    "name": "Day 37 - Books API Security (AuthN & AuthZ)",
+    "description": "Postman tests verifying public Swagger, custom 401 JSON for unauthenticated requests, USER role read/borrow + 403 on writes, and ADMIN full CRUD access. Set collection variables before running.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "userUsername", "value": "user" },
+    { "key": "userPassword", "value": "" },
+    { "key": "adminUsername", "value": "admin" },
+    { "key": "adminPassword", "value": "" },
+    { "key": "bookId", "value": "" },
+    { "key": "publisherId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Public - OpenAPI docs (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/v3/api-docs" },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] }
+      }]
+    },
+    {
+      "name": "2. Unauthenticated - GET books (401 JSON)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/books" },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "exec": [
+            "pm.test('Status 401', () => pm.response.to.have.status(401));",
+            "pm.test('ProblemDetail title Unauthorized', () => pm.expect(pm.response.json().title).to.eql('Unauthorized'));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "3. USER - GET books (200)",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userUsername}}" }, { "key": "password", "value": "{{userPassword}}" }] },
+        "url": "{{baseUrl}}/api/v1/books"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] }
+      }]
+    },
+    {
+      "name": "4. USER - POST book forbidden (403 JSON)",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userUsername}}" }, { "key": "password", "value": "{{userPassword}}" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"Forbidden Book\",\"author\":\"Test\",\"category\":\"Tech\",\"totalCopies\":2,\"isbn\":\"9780132350884\"}" },
+        "url": "{{baseUrl}}/api/v1/books"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "exec": [
+            "pm.test('Status 403', () => pm.response.to.have.status(403));",
+            "pm.test('ProblemDetail title Forbidden', () => pm.expect(pm.response.json().title).to.eql('Forbidden'));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "5. ADMIN - POST book (201)",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminUsername}}" }, { "key": "password", "value": "{{adminPassword}}" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"Security In Action\",\"author\":\"Demo Author\",\"category\":\"Security\",\"totalCopies\":3,\"isbn\":\"9780132350884\"}" },
+        "url": "{{baseUrl}}/api/v1/books"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "exec": [
+            "pm.test('Status 201', () => pm.response.to.have.status(201));",
+            "pm.collectionVariables.set('bookId', pm.response.json().id);"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "6. USER - POST borrow book (200)",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userUsername}}" }, { "key": "password", "value": "{{userPassword}}" }] },
+        "url": "{{baseUrl}}/api/v1/books/{{bookId}}/borrow"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] }
+      }]
+    },
+    {
+      "name": "7. USER - DELETE book forbidden (403 JSON)",
+      "request": {
+        "method": "DELETE",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userUsername}}" }, { "key": "password", "value": "{{userPassword}}" }] },
+        "url": "{{baseUrl}}/api/v1/books/{{bookId}}"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "exec": [
+            "pm.test('Status 403', () => pm.response.to.have.status(403));",
+            "pm.test('ProblemDetail title Forbidden', () => pm.expect(pm.response.json().title).to.eql('Forbidden'));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "8. ADMIN - DELETE book (204)",
+      "request": {
+        "method": "DELETE",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminUsername}}" }, { "key": "password", "value": "{{adminPassword}}" }] },
+        "url": "{{baseUrl}}/api/v1/books/{{bookId}}"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('Status 204', () => pm.response.to.have.status(204));"] }
+      }]
+    },
+    {
+      "name": "9. USER - POST publisher forbidden (403 JSON)",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userUsername}}" }, { "key": "password", "value": "{{userPassword}}" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\":\"Sec Pub\",\"email\":\"secpub@example.com\",\"city\":\"Pune\"}" },
+        "url": "{{baseUrl}}/api/v1/publishers"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('Status 403', () => pm.response.to.have.status(403));"] }
+      }]
+    },
+    {
+      "name": "10. ADMIN - POST publisher (201)",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminUsername}}" }, { "key": "password", "value": "{{adminPassword}}" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\":\"Sec Pub\",\"email\":\"secpub@example.com\",\"city\":\"Pune\"}" },
+        "url": "{{baseUrl}}/api/v1/publishers"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "exec": [
+            "pm.test('Status 201', () => pm.response.to.have.status(201));",
+            "pm.collectionVariables.set('publisherId', pm.response.json().id);"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "11. USER - GET publishers (200)",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{userUsername}}" }, { "key": "password", "value": "{{userPassword}}" }] },
+        "url": "{{baseUrl}}/api/v1/publishers"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] }
+      }]
+    },
+    {
+      "name": "12. ADMIN - DELETE publisher (204)",
+      "request": {
+        "method": "DELETE",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{adminUsername}}" }, { "key": "password", "value": "{{adminPassword}}" }] },
+        "url": "{{baseUrl}}/api/v1/publishers/{{publisherId}}"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('Status 204', () => pm.response.to.have.status(204));"] }
+      }]
+    }
+  ]
+}

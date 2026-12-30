@@ -1,0 +1,1572 @@
+﻿{
+    "openapi":  "3.1.0",
+    "info":  {
+                 "title":  "Books Management API",
+                 "description":  "Secured REST API for managing books, authors, and publishers. Uses HTTP Basic authentication backed by in-DB BCrypt users, URL-based and @PreAuthorize role checks (USER / ADMIN), and custom RFC 7807 401/403 JSON responses.",
+                 "contact":  {
+                                 "name":  "Books API Support",
+                                 "email":  "support@booksapi.com"
+                             },
+                 "license":  {
+                                 "name":  "MIT License"
+                             },
+                 "version":  "1.0.0"
+             },
+    "servers":  [
+                    {
+                        "url":  "http://localhost:8080",
+                        "description":  "Generated server url"
+                    }
+                ],
+    "security":  [
+                     {
+                         "basicAuth":  [
+
+                                       ]
+                     }
+                 ],
+    "tags":  [
+                 {
+                     "name":  "Books Management",
+                     "description":  "Secured APIs for managing books and authors"
+                 },
+                 {
+                     "name":  "Publishers Management",
+                     "description":  "Secured APIs for managing publishers"
+                 }
+             ],
+    "paths":  {
+                  "/api/v1/publishers/{id}":  {
+                                                  "get":  {
+                                                              "tags":  [
+                                                                           "Publishers Management"
+                                                                       ],
+                                                              "summary":  "Get publisher by ID",
+                                                              "description":  "Retrieves a publisher using its ID (USER or ADMIN).",
+                                                              "operationId":  "getPublisherById",
+                                                              "parameters":  [
+                                                                                 {
+                                                                                     "name":  "id",
+                                                                                     "in":  "path",
+                                                                                     "description":  "ID of the publisher",
+                                                                                     "required":  true,
+                                                                                     "schema":  {
+                                                                                                    "type":  "integer",
+                                                                                                    "format":  "int64"
+                                                                                                },
+                                                                                     "example":  1
+                                                                                 }
+                                                                             ],
+                                                              "responses":  {
+                                                                                "200":  {
+                                                                                            "description":  "Publisher retrieved successfully",
+                                                                                            "content":  {
+                                                                                                            "*/*":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                                        }
+                                                                                        },
+                                                                                "401":  {
+                                                                                            "description":  "Unauthorized",
+                                                                                            "content":  {
+                                                                                                            "*/*":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                                        }
+                                                                                        },
+                                                                                "404":  {
+                                                                                            "description":  "Publisher not found",
+                                                                                            "content":  {
+                                                                                                            "application/problem+json":  {
+                                                                                                                                             "schema":  {
+                                                                                                                                                            "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                                        }
+                                                                                                                                         }
+                                                                                                        }
+                                                                                        }
+                                                                            }
+                                                          },
+                                                  "put":  {
+                                                              "tags":  [
+                                                                           "Publishers Management"
+                                                                       ],
+                                                              "summary":  "Update a publisher",
+                                                              "description":  "Updates an existing publisher by ID (ADMIN only).",
+                                                              "operationId":  "updatePublisher",
+                                                              "parameters":  [
+                                                                                 {
+                                                                                     "name":  "id",
+                                                                                     "in":  "path",
+                                                                                     "description":  "ID of the publisher",
+                                                                                     "required":  true,
+                                                                                     "schema":  {
+                                                                                                    "type":  "integer",
+                                                                                                    "format":  "int64"
+                                                                                                },
+                                                                                     "example":  1
+                                                                                 }
+                                                                             ],
+                                                              "requestBody":  {
+                                                                                  "content":  {
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/PublisherRequest"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                              },
+                                                                                  "required":  true
+                                                                              },
+                                                              "responses":  {
+                                                                                "200":  {
+                                                                                            "description":  "Publisher updated successfully",
+                                                                                            "content":  {
+                                                                                                            "*/*":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                                        }
+                                                                                        },
+                                                                                "400":  {
+                                                                                            "description":  "Validation failed",
+                                                                                            "content":  {
+                                                                                                            "*/*":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                                        }
+                                                                                        },
+                                                                                "401":  {
+                                                                                            "description":  "Unauthorized",
+                                                                                            "content":  {
+                                                                                                            "*/*":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                                        }
+                                                                                        },
+                                                                                "403":  {
+                                                                                            "description":  "Forbidden â ADMIN role required",
+                                                                                            "content":  {
+                                                                                                            "*/*":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                                        }
+                                                                                        },
+                                                                                "404":  {
+                                                                                            "description":  "Publisher not found",
+                                                                                            "content":  {
+                                                                                                            "*/*":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                                        }
+                                                                                        },
+                                                                                "409":  {
+                                                                                            "description":  "Publisher email already exists",
+                                                                                            "content":  {
+                                                                                                            "*/*":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                                        }
+                                                                                        }
+                                                                            }
+                                                          },
+                                                  "delete":  {
+                                                                 "tags":  [
+                                                                              "Publishers Management"
+                                                                          ],
+                                                                 "summary":  "Delete a publisher",
+                                                                 "description":  "Deletes a publisher by ID (ADMIN only).",
+                                                                 "operationId":  "deletePublisher",
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "name":  "id",
+                                                                                        "in":  "path",
+                                                                                        "description":  "ID of the publisher",
+                                                                                        "required":  true,
+                                                                                        "schema":  {
+                                                                                                       "type":  "integer",
+                                                                                                       "format":  "int64"
+                                                                                                   },
+                                                                                        "example":  1
+                                                                                    }
+                                                                                ],
+                                                                 "responses":  {
+                                                                                   "204":  {
+                                                                                               "description":  "Publisher deleted successfully"
+                                                                                           },
+                                                                                   "401":  {
+                                                                                               "description":  "Unauthorized"
+                                                                                           },
+                                                                                   "403":  {
+                                                                                               "description":  "Forbidden â ADMIN role required"
+                                                                                           },
+                                                                                   "404":  {
+                                                                                               "description":  "Publisher not found"
+                                                                                           }
+                                                                               }
+                                                             }
+                                              },
+                  "/api/v1/books/{id}":  {
+                                             "get":  {
+                                                         "tags":  [
+                                                                      "Books Management"
+                                                                  ],
+                                                         "summary":  "Get book by ID",
+                                                         "description":  "Retrieves a specific book using its ID (USER or ADMIN).",
+                                                         "operationId":  "getBookById",
+                                                         "parameters":  [
+                                                                            {
+                                                                                "name":  "id",
+                                                                                "in":  "path",
+                                                                                "description":  "ID of the book",
+                                                                                "required":  true,
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int64"
+                                                                                           },
+                                                                                "example":  1
+                                                                            }
+                                                                        ],
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "Book retrieved successfully",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                           }
+                                                                                                                            },
+                                                                                                       "application/xml":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                   }
+                                                                                   },
+                                                                           "401":  {
+                                                                                       "description":  "Unauthorized",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                           }
+                                                                                                                            },
+                                                                                                       "application/xml":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                   }
+                                                                                   },
+                                                                           "404":  {
+                                                                                       "description":  "Book not found",
+                                                                                       "content":  {
+                                                                                                       "application/problem+json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                                   }
+                                                                                                                                    }
+                                                                                                   }
+                                                                                   }
+                                                                       }
+                                                     },
+                                             "put":  {
+                                                         "tags":  [
+                                                                      "Books Management"
+                                                                  ],
+                                                         "summary":  "Update a book",
+                                                         "description":  "Replaces all book details for the specified ID (ADMIN only).",
+                                                         "operationId":  "updateBook",
+                                                         "parameters":  [
+                                                                            {
+                                                                                "name":  "id",
+                                                                                "in":  "path",
+                                                                                "description":  "ID of the book",
+                                                                                "required":  true,
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int64"
+                                                                                           },
+                                                                                "example":  1
+                                                                            }
+                                                                        ],
+                                                         "requestBody":  {
+                                                                             "content":  {
+                                                                                             "application/json":  {
+                                                                                                                      "schema":  {
+                                                                                                                                     "$ref":  "#/components/schemas/BookRequest"
+                                                                                                                                 }
+                                                                                                                  }
+                                                                                         },
+                                                                             "required":  true
+                                                                         },
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "Book updated successfully",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                           }
+                                                                                                                            },
+                                                                                                       "application/xml":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                   }
+                                                                                   },
+                                                                           "400":  {
+                                                                                       "description":  "Validation failed",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                           }
+                                                                                                                            },
+                                                                                                       "application/xml":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                   }
+                                                                                   },
+                                                                           "401":  {
+                                                                                       "description":  "Unauthorized",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                           }
+                                                                                                                            },
+                                                                                                       "application/xml":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                   }
+                                                                                   },
+                                                                           "403":  {
+                                                                                       "description":  "Forbidden â ADMIN role required",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                           }
+                                                                                                                            },
+                                                                                                       "application/xml":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                   }
+                                                                                   },
+                                                                           "404":  {
+                                                                                       "description":  "Book not found",
+                                                                                       "content":  {
+                                                                                                       "application/problem+json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                                   }
+                                                                                                                                    }
+                                                                                                   }
+                                                                                   },
+                                                                           "409":  {
+                                                                                       "description":  "ISBN conflict or copy count below borrowed copies",
+                                                                                       "content":  {
+                                                                                                       "application/problem+json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                                   }
+                                                                                                                                    }
+                                                                                                   }
+                                                                                   }
+                                                                       }
+                                                     },
+                                             "delete":  {
+                                                            "tags":  [
+                                                                         "Books Management"
+                                                                     ],
+                                                            "summary":  "Delete a book",
+                                                            "description":  "Deletes a book using its ID (ADMIN only).",
+                                                            "operationId":  "deleteBook",
+                                                            "parameters":  [
+                                                                               {
+                                                                                   "name":  "id",
+                                                                                   "in":  "path",
+                                                                                   "description":  "ID of the book",
+                                                                                   "required":  true,
+                                                                                   "schema":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int64"
+                                                                                              },
+                                                                                   "example":  1
+                                                                               }
+                                                                           ],
+                                                            "responses":  {
+                                                                              "204":  {
+                                                                                          "description":  "Book deleted successfully"
+                                                                                      },
+                                                                              "401":  {
+                                                                                          "description":  "Unauthorized"
+                                                                                      },
+                                                                              "403":  {
+                                                                                          "description":  "Forbidden â ADMIN role required"
+                                                                                      },
+                                                                              "404":  {
+                                                                                          "description":  "Book not found",
+                                                                                          "content":  {
+                                                                                                          "application/problem+json":  {
+                                                                                                                                           "schema":  {
+                                                                                                                                                          "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                                      }
+                                                                                                                                       }
+                                                                                                      }
+                                                                                      }
+                                                                          }
+                                                        },
+                                             "patch":  {
+                                                           "tags":  [
+                                                                        "Books Management"
+                                                                    ],
+                                                           "summary":  "Partially update a book",
+                                                           "description":  "Updates only the supplied book fields (ADMIN only).",
+                                                           "operationId":  "patchBook",
+                                                           "parameters":  [
+                                                                              {
+                                                                                  "name":  "id",
+                                                                                  "in":  "path",
+                                                                                  "description":  "ID of the book",
+                                                                                  "required":  true,
+                                                                                  "schema":  {
+                                                                                                 "type":  "integer",
+                                                                                                 "format":  "int64"
+                                                                                             },
+                                                                                  "example":  1
+                                                                              }
+                                                                          ],
+                                                           "requestBody":  {
+                                                                               "content":  {
+                                                                                               "application/json":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/BookPatchRequest"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                           },
+                                                                               "required":  true
+                                                                           },
+                                                           "responses":  {
+                                                                             "200":  {
+                                                                                         "description":  "Book partially updated successfully",
+                                                                                         "content":  {
+                                                                                                         "application/json":  {
+                                                                                                                                  "schema":  {
+                                                                                                                                                 "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                             }
+                                                                                                                              },
+                                                                                                         "application/xml":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                     }
+                                                                                     },
+                                                                             "400":  {
+                                                                                         "description":  "Invalid request data",
+                                                                                         "content":  {
+                                                                                                         "application/json":  {
+                                                                                                                                  "schema":  {
+                                                                                                                                                 "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                             }
+                                                                                                                              },
+                                                                                                         "application/xml":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                     }
+                                                                                     },
+                                                                             "401":  {
+                                                                                         "description":  "Unauthorized",
+                                                                                         "content":  {
+                                                                                                         "application/json":  {
+                                                                                                                                  "schema":  {
+                                                                                                                                                 "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                             }
+                                                                                                                              },
+                                                                                                         "application/xml":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                     }
+                                                                                     },
+                                                                             "403":  {
+                                                                                         "description":  "Forbidden â ADMIN role required",
+                                                                                         "content":  {
+                                                                                                         "application/json":  {
+                                                                                                                                  "schema":  {
+                                                                                                                                                 "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                             }
+                                                                                                                              },
+                                                                                                         "application/xml":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                     }
+                                                                                     },
+                                                                             "404":  {
+                                                                                         "description":  "Book not found",
+                                                                                         "content":  {
+                                                                                                         "application/problem+json":  {
+                                                                                                                                          "schema":  {
+                                                                                                                                                         "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                                     }
+                                                                                                                                      }
+                                                                                                     }
+                                                                                     },
+                                                                             "409":  {
+                                                                                         "description":  "Copy count below borrowed copies",
+                                                                                         "content":  {
+                                                                                                         "application/problem+json":  {
+                                                                                                                                          "schema":  {
+                                                                                                                                                         "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                                     }
+                                                                                                                                      }
+                                                                                                     }
+                                                                                     }
+                                                                         }
+                                                       }
+                                         },
+                  "/api/v1/publishers":  {
+                                             "get":  {
+                                                         "tags":  [
+                                                                      "Publishers Management"
+                                                                  ],
+                                                         "summary":  "Get paginated publishers",
+                                                         "description":  "Retrieves publishers page by page with validated sorting (USER or ADMIN).",
+                                                         "operationId":  "getPublishers",
+                                                         "parameters":  [
+                                                                            {
+                                                                                "name":  "page",
+                                                                                "in":  "query",
+                                                                                "required":  false,
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32",
+                                                                                               "default":  0
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "name":  "size",
+                                                                                "in":  "query",
+                                                                                "required":  false,
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32",
+                                                                                               "default":  5
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "name":  "sortBy",
+                                                                                "in":  "query",
+                                                                                "required":  false,
+                                                                                "schema":  {
+                                                                                               "type":  "string",
+                                                                                               "default":  "id"
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "name":  "direction",
+                                                                                "in":  "query",
+                                                                                "required":  false,
+                                                                                "schema":  {
+                                                                                               "type":  "string",
+                                                                                               "default":  "asc"
+                                                                                           }
+                                                                            }
+                                                                        ],
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "Publishers retrieved successfully",
+                                                                                       "content":  {
+                                                                                                       "*/*":  {
+                                                                                                                   "schema":  {
+                                                                                                                                  "$ref":  "#/components/schemas/PagePublisherResponse"
+                                                                                                                              }
+                                                                                                               }
+                                                                                                   }
+                                                                                   },
+                                                                           "400":  {
+                                                                                       "description":  "Invalid pagination or sorting parameters",
+                                                                                       "content":  {
+                                                                                                       "application/problem+json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                                   }
+                                                                                                                                    }
+                                                                                                   }
+                                                                                   },
+                                                                           "401":  {
+                                                                                       "description":  "Unauthorized",
+                                                                                       "content":  {
+                                                                                                       "*/*":  {
+                                                                                                                   "schema":  {
+                                                                                                                                  "$ref":  "#/components/schemas/PagePublisherResponse"
+                                                                                                                              }
+                                                                                                               }
+                                                                                                   }
+                                                                                   }
+                                                                       }
+                                                     },
+                                             "post":  {
+                                                          "tags":  [
+                                                                       "Publishers Management"
+                                                                   ],
+                                                          "summary":  "Create a publisher",
+                                                          "description":  "Creates a new publisher after validating unique email and field constraints (ADMIN only).",
+                                                          "operationId":  "createPublisher",
+                                                          "requestBody":  {
+                                                                              "content":  {
+                                                                                              "application/json":  {
+                                                                                                                       "schema":  {
+                                                                                                                                      "$ref":  "#/components/schemas/PublisherRequest"
+                                                                                                                                  }
+                                                                                                                   }
+                                                                                          },
+                                                                              "required":  true
+                                                                          },
+                                                          "responses":  {
+                                                                            "201":  {
+                                                                                        "description":  "Publisher created successfully",
+                                                                                        "content":  {
+                                                                                                        "*/*":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                               }
+                                                                                                                }
+                                                                                                    }
+                                                                                    },
+                                                                            "400":  {
+                                                                                        "description":  "Validation failed",
+                                                                                        "content":  {
+                                                                                                        "application/problem+json":  {
+                                                                                                                                         "schema":  {
+                                                                                                                                                        "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                                    }
+                                                                                                                                     }
+                                                                                                    }
+                                                                                    },
+                                                                            "401":  {
+                                                                                        "description":  "Unauthorized",
+                                                                                        "content":  {
+                                                                                                        "*/*":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                               }
+                                                                                                                }
+                                                                                                    }
+                                                                                    },
+                                                                            "403":  {
+                                                                                        "description":  "Forbidden â ADMIN role required",
+                                                                                        "content":  {
+                                                                                                        "*/*":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                               }
+                                                                                                                }
+                                                                                                    }
+                                                                                    },
+                                                                            "409":  {
+                                                                                        "description":  "Publisher email already exists",
+                                                                                        "content":  {
+                                                                                                        "application/problem+json":  {
+                                                                                                                                         "schema":  {
+                                                                                                                                                        "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                                    }
+                                                                                                                                     }
+                                                                                                    }
+                                                                                    }
+                                                                        }
+                                                      }
+                                         },
+                  "/api/v1/books":  {
+                                        "get":  {
+                                                    "tags":  [
+                                                                 "Books Management"
+                                                             ],
+                                                    "summary":  "Get all books",
+                                                    "description":  "Retrieves all available books in JSON or XML format (USER or ADMIN).",
+                                                    "operationId":  "getAllBooks",
+                                                    "responses":  {
+                                                                      "200":  {
+                                                                                  "description":  "Books retrieved successfully",
+                                                                                  "content":  {
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "type":  "array",
+                                                                                                                                          "items":  {
+                                                                                                                                                        "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                    }
+                                                                                                                                      }
+                                                                                                                       },
+                                                                                                  "application/xml":  {
+                                                                                                                          "schema":  {
+                                                                                                                                         "type":  "array",
+                                                                                                                                         "items":  {
+                                                                                                                                                       "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                   }
+                                                                                                                                     }
+                                                                                                                      }
+                                                                                              }
+                                                                              },
+                                                                      "401":  {
+                                                                                  "description":  "Unauthorized",
+                                                                                  "content":  {
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "type":  "array",
+                                                                                                                                          "items":  {
+                                                                                                                                                        "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                    }
+                                                                                                                                      }
+                                                                                                                       },
+                                                                                                  "application/xml":  {
+                                                                                                                          "schema":  {
+                                                                                                                                         "type":  "array",
+                                                                                                                                         "items":  {
+                                                                                                                                                       "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                   }
+                                                                                                                                     }
+                                                                                                                      }
+                                                                                              }
+                                                                              },
+                                                                      "500":  {
+                                                                                  "description":  "Internal server error",
+                                                                                  "content":  {
+                                                                                                  "application/problem+json":  {
+                                                                                                                                   "schema":  {
+                                                                                                                                                  "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                              },
+                                                                                                                                   "example":  {
+                                                                                                                                                   "type":  "about:blank",
+                                                                                                                                                   "title":  "Internal Server Error",
+                                                                                                                                                   "status":  500,
+                                                                                                                                                   "detail":  "An unexpected error occurred"
+                                                                                                                                               }
+                                                                                                                               }
+                                                                                              }
+                                                                              }
+                                                                  }
+                                                },
+                                        "post":  {
+                                                     "tags":  [
+                                                                  "Books Management"
+                                                              ],
+                                                     "summary":  "Create a book",
+                                                     "description":  "Creates a new book after validating the request data (ADMIN only).",
+                                                     "operationId":  "createBook",
+                                                     "requestBody":  {
+                                                                         "description":  "Book details to create",
+                                                                         "content":  {
+                                                                                         "application/json":  {
+                                                                                                                  "schema":  {
+                                                                                                                                 "$ref":  "#/components/schemas/BookRequest"
+                                                                                                                             }
+                                                                                                              }
+                                                                                     },
+                                                                         "required":  true
+                                                                     },
+                                                     "responses":  {
+                                                                       "201":  {
+                                                                                   "description":  "Book created successfully",
+                                                                                   "content":  {
+                                                                                                   "application/json":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                       }
+                                                                                                                        },
+                                                                                                   "application/xml":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                               }
+                                                                               },
+                                                                       "400":  {
+                                                                                   "description":  "Validation failed",
+                                                                                   "content":  {
+                                                                                                   "application/problem+json":  {
+                                                                                                                                    "schema":  {
+                                                                                                                                                   "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                               }
+                                                                                                                                }
+                                                                                               }
+                                                                               },
+                                                                       "401":  {
+                                                                                   "description":  "Unauthorized",
+                                                                                   "content":  {
+                                                                                                   "application/json":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                       }
+                                                                                                                        },
+                                                                                                   "application/xml":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                               }
+                                                                               },
+                                                                       "403":  {
+                                                                                   "description":  "Forbidden â ADMIN role required",
+                                                                                   "content":  {
+                                                                                                   "application/json":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                       }
+                                                                                                                        },
+                                                                                                   "application/xml":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                               }
+                                                                               },
+                                                                       "409":  {
+                                                                                   "description":  "Duplicate ISBN",
+                                                                                   "content":  {
+                                                                                                   "application/problem+json":  {
+                                                                                                                                    "schema":  {
+                                                                                                                                                   "$ref":  "#/components/schemas/ProblemDetail"
+                                                                                                                                               }
+                                                                                                                                }
+                                                                                               }
+                                                                               }
+                                                                   }
+                                                 }
+                                    },
+                  "/api/v1/books/{id}/borrow":  {
+                                                    "post":  {
+                                                                 "tags":  [
+                                                                              "Books Management"
+                                                                          ],
+                                                                 "summary":  "Borrow a book",
+                                                                 "description":  "Borrows one copy inside a transaction (USER or ADMIN).",
+                                                                 "operationId":  "borrowBook",
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "name":  "id",
+                                                                                        "in":  "path",
+                                                                                        "description":  "ID of the book",
+                                                                                        "required":  true,
+                                                                                        "schema":  {
+                                                                                                       "type":  "integer",
+                                                                                                       "format":  "int64"
+                                                                                                   },
+                                                                                        "example":  1
+                                                                                    }
+                                                                                ],
+                                                                 "responses":  {
+                                                                                   "200":  {
+                                                                                               "description":  "Book borrowed successfully",
+                                                                                               "content":  {
+                                                                                                               "*/*":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/BorrowBookResponse"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                                           }
+                                                                                           },
+                                                                                   "401":  {
+                                                                                               "description":  "Unauthorized",
+                                                                                               "content":  {
+                                                                                                               "*/*":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/BorrowBookResponse"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                                           }
+                                                                                           },
+                                                                                   "404":  {
+                                                                                               "description":  "Book not found",
+                                                                                               "content":  {
+                                                                                                               "*/*":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/BorrowBookResponse"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                                           }
+                                                                                           },
+                                                                                   "409":  {
+                                                                                               "description":  "No copies available or concurrent modification",
+                                                                                               "content":  {
+                                                                                                               "*/*":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/BorrowBookResponse"
+                                                                                                                                      }
+                                                                                                                       }
+                                                                                                           }
+                                                                                           }
+                                                                               }
+                                                             }
+                                                },
+                  "/api/v1/books/search":  {
+                                               "get":  {
+                                                           "tags":  [
+                                                                        "Books Management"
+                                                                    ],
+                                                           "summary":  "Search books",
+                                                           "description":  "Searches books by title, author or category using JPQL (USER or ADMIN).",
+                                                           "operationId":  "searchBooks",
+                                                           "parameters":  [
+                                                                              {
+                                                                                  "name":  "keyword",
+                                                                                  "in":  "query",
+                                                                                  "description":  "Keyword to search for",
+                                                                                  "required":  true,
+                                                                                  "schema":  {
+                                                                                                 "type":  "string"
+                                                                                             },
+                                                                                  "example":  "Java"
+                                                                              }
+                                                                          ],
+                                                           "responses":  {
+                                                                             "200":  {
+                                                                                         "description":  "Search completed successfully",
+                                                                                         "content":  {
+                                                                                                         "application/json":  {
+                                                                                                                                  "schema":  {
+                                                                                                                                                 "type":  "array",
+                                                                                                                                                 "items":  {
+                                                                                                                                                               "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                           }
+                                                                                                                                             }
+                                                                                                                              },
+                                                                                                         "application/xml":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "type":  "array",
+                                                                                                                                                "items":  {
+                                                                                                                                                              "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                          }
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                     }
+                                                                                     },
+                                                                             "401":  {
+                                                                                         "description":  "Unauthorized",
+                                                                                         "content":  {
+                                                                                                         "application/json":  {
+                                                                                                                                  "schema":  {
+                                                                                                                                                 "type":  "array",
+                                                                                                                                                 "items":  {
+                                                                                                                                                               "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                           }
+                                                                                                                                             }
+                                                                                                                              },
+                                                                                                         "application/xml":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "type":  "array",
+                                                                                                                                                "items":  {
+                                                                                                                                                              "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                          }
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                     }
+                                                                                     }
+                                                                         }
+                                                       }
+                                           },
+                  "/api/v1/books/search/author":  {
+                                                      "get":  {
+                                                                  "tags":  [
+                                                                               "Books Management"
+                                                                           ],
+                                                                  "summary":  "Search books by author name",
+                                                                  "description":  "Uses a Spring Data JPA derived query to find books by author name (USER or ADMIN).",
+                                                                  "operationId":  "searchBooksByAuthorName",
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "name",
+                                                                                         "in":  "query",
+                                                                                         "required":  true,
+                                                                                         "schema":  {
+                                                                                                        "type":  "string"
+                                                                                                    }
+                                                                                     }
+                                                                                 ],
+                                                                  "responses":  {
+                                                                                    "200":  {
+                                                                                                "description":  "OK",
+                                                                                                "content":  {
+                                                                                                                "*/*":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "type":  "array",
+                                                                                                                                           "items":  {
+                                                                                                                                                         "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                     }
+                                                                                                                                       }
+                                                                                                                        }
+                                                                                                            }
+                                                                                            }
+                                                                                }
+                                                              }
+                                                  },
+                  "/api/v1/books/page":  {
+                                             "get":  {
+                                                         "tags":  [
+                                                                      "Books Management"
+                                                                  ],
+                                                         "summary":  "Get paginated and sorted books",
+                                                         "description":  "Retrieves books page by page with validated sorting (USER or ADMIN).",
+                                                         "operationId":  "getPaginatedBooks",
+                                                         "parameters":  [
+                                                                            {
+                                                                                "name":  "page",
+                                                                                "in":  "query",
+                                                                                "required":  false,
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32",
+                                                                                               "default":  0
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "name":  "size",
+                                                                                "in":  "query",
+                                                                                "required":  false,
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32",
+                                                                                               "default":  5
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "name":  "sortBy",
+                                                                                "in":  "query",
+                                                                                "required":  false,
+                                                                                "schema":  {
+                                                                                               "type":  "string",
+                                                                                               "default":  "id"
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "name":  "direction",
+                                                                                "in":  "query",
+                                                                                "required":  false,
+                                                                                "schema":  {
+                                                                                               "type":  "string",
+                                                                                               "default":  "asc"
+                                                                                           }
+                                                                            }
+                                                                        ],
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "Books page retrieved successfully",
+                                                                                       "content":  {
+                                                                                                       "*/*":  {
+                                                                                                                   "schema":  {
+                                                                                                                                  "$ref":  "#/components/schemas/PageBookResponse"
+                                                                                                                              }
+                                                                                                               }
+                                                                                                   }
+                                                                                   },
+                                                                           "400":  {
+                                                                                       "description":  "Invalid pagination or sorting parameters",
+                                                                                       "content":  {
+                                                                                                       "*/*":  {
+                                                                                                                   "schema":  {
+                                                                                                                                  "$ref":  "#/components/schemas/PageBookResponse"
+                                                                                                                              }
+                                                                                                               }
+                                                                                                   }
+                                                                                   },
+                                                                           "401":  {
+                                                                                       "description":  "Unauthorized",
+                                                                                       "content":  {
+                                                                                                       "*/*":  {
+                                                                                                                   "schema":  {
+                                                                                                                                  "$ref":  "#/components/schemas/PageBookResponse"
+                                                                                                                              }
+                                                                                                               }
+                                                                                                   }
+                                                                                   }
+                                                                       }
+                                                     }
+                                         },
+                  "/api/v1/authors/{id}/books":  {
+                                                     "get":  {
+                                                                 "tags":  [
+                                                                              "Books Management"
+                                                                          ],
+                                                                 "summary":  "Get books by author",
+                                                                 "description":  "Retrieves all books belonging to an author ID (USER or ADMIN).",
+                                                                 "operationId":  "getBooksByAuthor",
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "name":  "id",
+                                                                                        "in":  "path",
+                                                                                        "description":  "ID of the author",
+                                                                                        "required":  true,
+                                                                                        "schema":  {
+                                                                                                       "type":  "integer",
+                                                                                                       "format":  "int64"
+                                                                                                   },
+                                                                                        "example":  1
+                                                                                    }
+                                                                                ],
+                                                                 "responses":  {
+                                                                                   "200":  {
+                                                                                               "description":  "Author books retrieved successfully",
+                                                                                               "content":  {
+                                                                                                               "application/json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "type":  "array",
+                                                                                                                                                       "items":  {
+                                                                                                                                                                     "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                                 }
+                                                                                                                                                   }
+                                                                                                                                    },
+                                                                                                               "application/xml":  {
+                                                                                                                                       "schema":  {
+                                                                                                                                                      "type":  "array",
+                                                                                                                                                      "items":  {
+                                                                                                                                                                    "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                                }
+                                                                                                                                                  }
+                                                                                                                                   }
+                                                                                                           }
+                                                                                           },
+                                                                                   "401":  {
+                                                                                               "description":  "Unauthorized",
+                                                                                               "content":  {
+                                                                                                               "application/json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "type":  "array",
+                                                                                                                                                       "items":  {
+                                                                                                                                                                     "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                                 }
+                                                                                                                                                   }
+                                                                                                                                    },
+                                                                                                               "application/xml":  {
+                                                                                                                                       "schema":  {
+                                                                                                                                                      "type":  "array",
+                                                                                                                                                      "items":  {
+                                                                                                                                                                    "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                                }
+                                                                                                                                                  }
+                                                                                                                                   }
+                                                                                                           }
+                                                                                           },
+                                                                                   "404":  {
+                                                                                               "description":  "Author not found",
+                                                                                               "content":  {
+                                                                                                               "application/json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "type":  "array",
+                                                                                                                                                       "items":  {
+                                                                                                                                                                     "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                                 }
+                                                                                                                                                   }
+                                                                                                                                    },
+                                                                                                               "application/xml":  {
+                                                                                                                                       "schema":  {
+                                                                                                                                                      "type":  "array",
+                                                                                                                                                      "items":  {
+                                                                                                                                                                    "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                                }
+                                                                                                                                                  }
+                                                                                                                                   }
+                                                                                                           }
+                                                                                           }
+                                                                               }
+                                                             }
+                                                 }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "PublisherRequest":  {
+                                                                "type":  "object",
+                                                                "description":  "Request details required to create or update a publisher",
+                                                                "properties":  {
+                                                                                   "name":  {
+                                                                                                "type":  "string",
+                                                                                                "description":  "Name of the publisher",
+                                                                                                "example":  "O\u0027Reilly Media",
+                                                                                                "maxLength":  100,
+                                                                                                "minLength":  0
+                                                                                            },
+                                                                                   "email":  {
+                                                                                                 "type":  "string",
+                                                                                                 "description":  "Unique contact email address",
+                                                                                                 "example":  "contact@oreilly.com",
+                                                                                                 "maxLength":  150,
+                                                                                                 "minLength":  0
+                                                                                             },
+                                                                                   "city":  {
+                                                                                                "type":  "string",
+                                                                                                "description":  "City where the publisher is located",
+                                                                                                "example":  "Sebastopol",
+                                                                                                "maxLength":  100,
+                                                                                                "minLength":  0
+                                                                                            }
+                                                                               },
+                                                                "required":  [
+                                                                                 "city",
+                                                                                 "email",
+                                                                                 "name"
+                                                                             ]
+                                                            },
+                                       "PublisherResponse":  {
+                                                                 "type":  "object",
+                                                                 "description":  "Details returned for a publisher",
+                                                                 "properties":  {
+                                                                                    "id":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int64",
+                                                                                               "description":  "Unique publisher ID",
+                                                                                               "example":  1
+                                                                                           },
+                                                                                    "name":  {
+                                                                                                 "type":  "string",
+                                                                                                 "description":  "Name of the publisher",
+                                                                                                 "example":  "O\u0027Reilly Media"
+                                                                                             },
+                                                                                    "email":  {
+                                                                                                  "type":  "string",
+                                                                                                  "description":  "Unique contact email address",
+                                                                                                  "example":  "contact@oreilly.com"
+                                                                                              },
+                                                                                    "city":  {
+                                                                                                 "type":  "string",
+                                                                                                 "description":  "City where the publisher is located",
+                                                                                                 "example":  "Sebastopol"
+                                                                                             }
+                                                                                }
+                                                             },
+                                       "BookRequest":  {
+                                                           "type":  "object",
+                                                           "description":  "Request details required to create or update a book",
+                                                           "properties":  {
+                                                                              "title":  {
+                                                                                            "type":  "string",
+                                                                                            "description":  "Title of the book",
+                                                                                            "example":  "Java Programming",
+                                                                                            "maxLength":  100,
+                                                                                            "minLength":  2
+                                                                                        },
+                                                                              "author":  {
+                                                                                             "type":  "string",
+                                                                                             "description":  "Name of the book author",
+                                                                                             "example":  "James Gosling",
+                                                                                             "maxLength":  100,
+                                                                                             "minLength":  2
+                                                                                         },
+                                                                              "category":  {
+                                                                                               "type":  "string",
+                                                                                               "description":  "Book category",
+                                                                                               "example":  "Programming",
+                                                                                               "maxLength":  100,
+                                                                                               "minLength":  0
+                                                                                           },
+                                                                              "totalCopies":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int32",
+                                                                                                  "description":  "Number of available copies",
+                                                                                                  "example":  5
+                                                                                              },
+                                                                              "isbn":  {
+                                                                                           "type":  "string",
+                                                                                           "description":  "Valid 13-digit ISBN number",
+                                                                                           "example":  9780134685991,
+                                                                                           "minLength":  1
+                                                                                       }
+                                                                          },
+                                                           "required":  [
+                                                                            "author",
+                                                                            "category",
+                                                                            "isbn",
+                                                                            "title",
+                                                                            "totalCopies"
+                                                                        ]
+                                                       },
+                                       "ProblemDetail":  {
+                                                             "type":  "object",
+                                                             "properties":  {
+                                                                                "type":  {
+                                                                                             "type":  "string",
+                                                                                             "format":  "uri"
+                                                                                         },
+                                                                                "title":  {
+                                                                                              "type":  "string"
+                                                                                          },
+                                                                                "status":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32"
+                                                                                           },
+                                                                                "detail":  {
+                                                                                               "type":  "string"
+                                                                                           },
+                                                                                "instance":  {
+                                                                                                 "type":  "string",
+                                                                                                 "format":  "uri"
+                                                                                             },
+                                                                                "properties":  {
+                                                                                                   "type":  "object",
+                                                                                                   "additionalProperties":  {
+
+                                                                                                                            }
+                                                                                               }
+                                                                            }
+                                                         },
+                                       "BookResponse":  {
+                                                            "type":  "object",
+                                                            "description":  "Details returned for a book",
+                                                            "properties":  {
+                                                                               "id":  {
+                                                                                          "type":  "integer",
+                                                                                          "format":  "int64",
+                                                                                          "description":  "Unique book ID",
+                                                                                          "example":  1
+                                                                                      },
+                                                                               "title":  {
+                                                                                             "type":  "string",
+                                                                                             "description":  "Title of the book",
+                                                                                             "example":  "Java Programming"
+                                                                                         },
+                                                                               "author":  {
+                                                                                              "type":  "string",
+                                                                                              "description":  "Author of the book",
+                                                                                              "example":  "James Gosling"
+                                                                                          },
+                                                                               "category":  {
+                                                                                                "type":  "string",
+                                                                                                "description":  "Book category",
+                                                                                                "example":  "Programming"
+                                                                                            },
+                                                                               "totalCopies":  {
+                                                                                                   "type":  "integer",
+                                                                                                   "format":  "int32",
+                                                                                                   "description":  "Number of available copies",
+                                                                                                   "example":  5
+                                                                                               }
+                                                                           }
+                                                        },
+                                       "BorrowBookResponse":  {
+                                                                  "type":  "object",
+                                                                  "description":  "Result returned after borrowing a book copy",
+                                                                  "properties":  {
+                                                                                     "bookId":  {
+                                                                                                    "type":  "integer",
+                                                                                                    "format":  "int64",
+                                                                                                    "description":  "Book ID",
+                                                                                                    "example":  1
+                                                                                                },
+                                                                                     "borrowedCopies":  {
+                                                                                                            "type":  "integer",
+                                                                                                            "format":  "int32",
+                                                                                                            "description":  "Updated number of borrowed copies",
+                                                                                                            "example":  1
+                                                                                                        },
+                                                                                     "totalCopies":  {
+                                                                                                         "type":  "integer",
+                                                                                                         "format":  "int32",
+                                                                                                         "description":  "Total number of copies",
+                                                                                                         "example":  5
+                                                                                                     },
+                                                                                     "message":  {
+                                                                                                     "type":  "string",
+                                                                                                     "description":  "Status message",
+                                                                                                     "example":  "Book borrowed successfully"
+                                                                                                 }
+                                                                                 }
+                                                              },
+                                       "BookPatchRequest":  {
+                                                                "type":  "object",
+                                                                "description":  "Fields that can be updated partially",
+                                                                "properties":  {
+                                                                                   "title":  {
+                                                                                                 "type":  "string",
+                                                                                                 "description":  "Updated book title",
+                                                                                                 "example":  "Java Programming Updated",
+                                                                                                 "maxLength":  100,
+                                                                                                 "minLength":  2
+                                                                                             },
+                                                                                   "author":  {
+                                                                                                  "type":  "string",
+                                                                                                  "description":  "Updated author name",
+                                                                                                  "example":  "James Gosling",
+                                                                                                  "maxLength":  100,
+                                                                                                  "minLength":  2
+                                                                                              },
+                                                                                   "category":  {
+                                                                                                    "type":  "string",
+                                                                                                    "description":  "Updated book category",
+                                                                                                    "example":  "Programming",
+                                                                                                    "maxLength":  100,
+                                                                                                    "minLength":  2
+                                                                                                },
+                                                                                   "totalCopies":  {
+                                                                                                       "type":  "integer",
+                                                                                                       "format":  "int32",
+                                                                                                       "description":  "Updated number of copies",
+                                                                                                       "example":  10
+                                                                                                   }
+                                                                               }
+                                                            },
+                                       "PagePublisherResponse":  {
+                                                                     "type":  "object",
+                                                                     "properties":  {
+                                                                                        "totalElements":  {
+                                                                                                              "type":  "integer",
+                                                                                                              "format":  "int64"
+                                                                                                          },
+                                                                                        "totalPages":  {
+                                                                                                           "type":  "integer",
+                                                                                                           "format":  "int32"
+                                                                                                       },
+                                                                                        "first":  {
+                                                                                                      "type":  "boolean"
+                                                                                                  },
+                                                                                        "last":  {
+                                                                                                     "type":  "boolean"
+                                                                                                 },
+                                                                                        "size":  {
+                                                                                                     "type":  "integer",
+                                                                                                     "format":  "int32"
+                                                                                                 },
+                                                                                        "content":  {
+                                                                                                        "type":  "array",
+                                                                                                        "items":  {
+                                                                                                                      "$ref":  "#/components/schemas/PublisherResponse"
+                                                                                                                  }
+                                                                                                    },
+                                                                                        "number":  {
+                                                                                                       "type":  "integer",
+                                                                                                       "format":  "int32"
+                                                                                                   },
+                                                                                        "numberOfElements":  {
+                                                                                                                 "type":  "integer",
+                                                                                                                 "format":  "int32"
+                                                                                                             },
+                                                                                        "pageable":  {
+                                                                                                         "$ref":  "#/components/schemas/PageableObject"
+                                                                                                     },
+                                                                                        "sort":  {
+                                                                                                     "$ref":  "#/components/schemas/SortObject"
+                                                                                                 },
+                                                                                        "empty":  {
+                                                                                                      "type":  "boolean"
+                                                                                                  }
+                                                                                    }
+                                                                 },
+                                       "PageableObject":  {
+                                                              "type":  "object",
+                                                              "properties":  {
+                                                                                 "offset":  {
+                                                                                                "type":  "integer",
+                                                                                                "format":  "int64"
+                                                                                            },
+                                                                                 "paged":  {
+                                                                                               "type":  "boolean"
+                                                                                           },
+                                                                                 "pageSize":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int32"
+                                                                                              },
+                                                                                 "pageNumber":  {
+                                                                                                    "type":  "integer",
+                                                                                                    "format":  "int32"
+                                                                                                },
+                                                                                 "sort":  {
+                                                                                              "$ref":  "#/components/schemas/SortObject"
+                                                                                          },
+                                                                                 "unpaged":  {
+                                                                                                 "type":  "boolean"
+                                                                                             }
+                                                                             }
+                                                          },
+                                       "SortObject":  {
+                                                          "type":  "object",
+                                                          "properties":  {
+                                                                             "empty":  {
+                                                                                           "type":  "boolean"
+                                                                                       },
+                                                                             "sorted":  {
+                                                                                            "type":  "boolean"
+                                                                                        },
+                                                                             "unsorted":  {
+                                                                                              "type":  "boolean"
+                                                                                          }
+                                                                         }
+                                                      },
+                                       "PageBookResponse":  {
+                                                                "type":  "object",
+                                                                "properties":  {
+                                                                                   "totalElements":  {
+                                                                                                         "type":  "integer",
+                                                                                                         "format":  "int64"
+                                                                                                     },
+                                                                                   "totalPages":  {
+                                                                                                      "type":  "integer",
+                                                                                                      "format":  "int32"
+                                                                                                  },
+                                                                                   "first":  {
+                                                                                                 "type":  "boolean"
+                                                                                             },
+                                                                                   "last":  {
+                                                                                                "type":  "boolean"
+                                                                                            },
+                                                                                   "size":  {
+                                                                                                "type":  "integer",
+                                                                                                "format":  "int32"
+                                                                                            },
+                                                                                   "content":  {
+                                                                                                   "type":  "array",
+                                                                                                   "items":  {
+                                                                                                                 "$ref":  "#/components/schemas/BookResponse"
+                                                                                                             }
+                                                                                               },
+                                                                                   "number":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int32"
+                                                                                              },
+                                                                                   "numberOfElements":  {
+                                                                                                            "type":  "integer",
+                                                                                                            "format":  "int32"
+                                                                                                        },
+                                                                                   "pageable":  {
+                                                                                                    "$ref":  "#/components/schemas/PageableObject"
+                                                                                                },
+                                                                                   "sort":  {
+                                                                                                "$ref":  "#/components/schemas/SortObject"
+                                                                                            },
+                                                                                   "empty":  {
+                                                                                                 "type":  "boolean"
+                                                                                             }
+                                                                               }
+                                                            }
+                                   },
+                       "securitySchemes":  {
+                                               "basicAuth":  {
+                                                                 "type":  "http",
+                                                                 "name":  "basicAuth",
+                                                                 "scheme":  "basic"
+                                                             }
+                                           }
+                   }
+}
