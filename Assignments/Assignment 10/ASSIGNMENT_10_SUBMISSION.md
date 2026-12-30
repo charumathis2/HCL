@@ -201,10 +201,10 @@ constructor({ validator, cycleRepository, notificationSender }) {
 
 - The service **never calls `new InMemoryCycleRepository()` or `new SmtpEmailSender()`**.
 - It depends on the `CycleRepository` and `NotificationSender` abstractions.
-- **Proven in [`demo.js`](./demo.js)**:
+- **Swappable wiring modes**:
   1. Production-style wiring with `SmtpEmailSender`.
   2. Seamless swap to `InAppNotificationSender` with zero changes to `CycleRegistrationService`.
-  3. Unit-test wiring with a lightweight `SpyNotificationSender` test double verifying call arguments without touching any mail server.
+  3. Unit-test wiring with a lightweight mock/spy `NotificationSender` implementation verifying call arguments without touching any mail server.
 
 ---
 
@@ -236,19 +236,3 @@ Applying design patterns prematurely (violating **YAGNI** — *You Aren't Gonna 
 ## 7. Short Design Rationale
 
 This refactoring applies **SRP** to isolate the three independent reasons for change (validation rules, persistence, and notifications), **Strategy** (supporting **OCP**) to replace rigid conditional branching in sterilization validation with pluggable algorithms, and **DIP via Constructor Injection** so `CycleRegistrationService` can switch seamlessly between SMTP emails, in-app alerts, and unit-test doubles. Meanwhile, keeping simple operations free of speculative patterns prevents unnecessary complexity and preserves readability.
-
----
-
-## How to Run the Verification Demo
-
-From the repository root:
-
-```bash
-node "Assignments/Assignment 10/demo.js"
-```
-
-Or inside `Assignments/Assignment 10`:
-
-```bash
-npm run demo
-```
