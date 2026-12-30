@@ -1,0 +1,62 @@
+Day 36 - Sprint 3 Review (Swagger Demo) Verification Output
+============================================================
+Service     : books-api (com.hcl:books-api:1.0.0)
+Source Code : ../Day 35 (Java 21, Spring Boot 3.5.6, MySQL 8.0, Flyway V1-V4)
+Base URL    : http://localhost:8080
+Swagger UI  : http://localhost:8080/swagger-ui/index.html
+OpenAPI Spec: openapi.json (exported from GET /v3/api-docs)
+
+1. Maven Build & Automated Tests
+--------------------------------
+Command: mvn -f "Daily Task/Day 36/pom.xml" package -q  (prior to removing duplicate src/ from Day 36)
+Note: Identical source remains in Daily Task/Day 35 (mvn test -> 22 run, 0 failures, 0 errors, 0 skipped, BUILD SUCCESS)
+  - BookControllerTest     : 5 run, 0 failures, 0 errors, 0 skipped
+  - PublisherControllerTest: 3 run, 0 failures, 0 errors, 0 skipped
+  - BookServiceTest        : 7 run, 0 failures, 0 errors, 0 skipped
+  - PublisherServiceTest   : 3 run, 0 failures, 0 errors, 0 skipped
+  - IsbnValidatorTest      : 4 run, 0 failures, 0 errors, 0 skipped
+  Exit code: 0 (BUILD SUCCESS)
+
+2. Flyway & Startup Log Summary (MySQL 8.0 - books_db)
+------------------------------------------------------
+Database: jdbc:mysql://localhost:3306/books_db (MySQL 8.0.44)
+Successfully validated 4 migrations (execution time 00:00.091s)
+Current version of schema `books_db`: 3
+Migrating schema `books_db` to version "4 - drop redundant publishers email index"
+Successfully applied 1 migration to schema `books_db`, now at version v4 (execution time 00:00.087s)
+Tomcat started on port 8080 (http) with context path '/'
+Started BooksApiApplication in 15.949 seconds
+
+3. Live Swagger & Endpoint Verification (24 Checks)
+---------------------------------------------------
+Step                           Method Path                             Expected Actual Status Note
+----                           ------ ----                             -------- ------ ------ ----
+Swagger UI                     GET    /swagger-ui/index.html                200    200 PASS   Interactive UI reachable
+OpenAPI JSON                   GET    /v3/api-docs                          200    200 PASS   Exported to openapi.json
+Create Book                    POST   /api/v1/books                         201    201 PASS   Location header returned
+Duplicate Book ISBN            POST   /api/v1/books                         409    409 PASS   409 Conflict
+Validation Missing totalCopies POST   /api/v1/books                         400    400 PASS   400 Validation Failed
+List Books (JSON)              GET    /api/v1/books                         200    200 PASS   Typed JSON array
+List Books (XML)               GET    /api/v1/books                         200    200 PASS   jackson-dataformat-xml working
+Get Book by ID                 GET    /api/v1/books/{id}                    200    200 PASS   id=2
+Get Missing Book               GET    /api/v1/books/999999                  404    404 PASS   404 ProblemDetail
+Paginated Books                GET    /api/v1/books/page                    200    200 PASS   Validated sortBy=title
+Invalid Sort Param             GET    /api/v1/books/page?sortBy=badCol      400    400 PASS   Allowlist blocked
+JPQL Search (by Author)        GET    /api/v1/books/search                  200    200 PASS   Includes author.name
+Derived Query Search           GET    /api/v1/books/search/author           200    200 PASS   EntityGraph loaded
+Missing Author Books           GET    /api/v1/authors/999999/books          404    404 PASS   Author not found
+Update Book                    PUT    /api/v1/books/{id}                    200    200 PASS   PUT full update
+Patch Book                     PATCH  /api/v1/books/{id}                    200    200 PASS   Partial update
+Borrow Book                    POST   /api/v1/books/{id}/borrow             200    200 PASS   JSON BorrowBookResponse
+Delete Book (cleanup)          DELETE /api/v1/books/{id}                    204    204 PASS   Cleaned up
+Create Publisher               POST   /api/v1/publishers                    201    201 PASS   Location header returned
+Duplicate Publisher Email      POST   /api/v1/publishers                    409    409 PASS   409 Conflict
+List Publishers                GET    /api/v1/publishers                    200    200 PASS   Paginated + sorted
+Get Publisher by ID            GET    /api/v1/publishers/1                  200    200 PASS   Re-run with $pubId (avoided PowerShell $PID)
+Update Publisher               PUT    /api/v1/publishers/1                  200    200 PASS   PUT update
+Delete Publisher (cleanup)     DELETE /api/v1/publishers/1                  204    204 PASS   Cleaned up
+
+Cleanup Check: Remaining demo books count: 0
+Demo Publisher id=1 deleted: HTTP 204
+Total: 24 | Passed: 24 | Failed: 0
+Background server stopped after verification.
